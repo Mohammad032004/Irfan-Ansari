@@ -1,23 +1,30 @@
+import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { Hero } from "@/components/Hero";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
+import { Contact } from "@/components/Contact";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen">
-      <Hero />
-      <ProjectsGrid />
+    <main className="relative min-h-screen overflow-x-hidden">
+      <ParticleCanvas />
+      <div className="relative z-10">
+        <Hero />
+        <ProjectsGrid />
+        <Contact />
 
-      <footer
-        id="contact"
-        className="border-t px-6 py-12 text-center text-sm"
-        style={{
-          borderColor: "var(--border)",
-          color: "var(--muted)",
-        }}
-      >
-        <p>© {new Date().getFullYear()} Mohammad Irfan Ansari. Built with Next.js & Framer Motion.</p>
-      </footer>
+        <footer
+          className="border-t px-6 py-12 text-center text-sm"
+          style={{
+            borderColor: "var(--border)",
+            color: "var(--muted)",
+          }}
+        >
+          <p>
+            © {new Date().getFullYear()} Mohammad Irfan Ansari. Built with Next.js &amp; Framer Motion.
+          </p>
+        </footer>
+      </div>
 
       <ThemeSwitcher />
     </main>
