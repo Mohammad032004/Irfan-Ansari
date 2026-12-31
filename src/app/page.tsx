@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { Hero } from "@/components/Hero";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
+import { Timeline } from "@/components/Timeline";
 import { Contact } from "@/components/Contact";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
@@ -13,6 +14,7 @@ export default function HomePage() {
       <div className="relative z-10">
         <Hero />
         <ProjectsGrid />
+        <Timeline />
         <Contact />
 
         <footer
