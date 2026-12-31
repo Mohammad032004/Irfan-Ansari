@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { Hero } from "@/components/Hero";
+import { TechMarquee } from "@/components/TechMarquee";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Timeline } from "@/components/Timeline";
 import { Contact } from "@/components/Contact";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Navbar />
       <div className="relative z-10">
         <Hero />
+        <TechMarquee />
         <ProjectsGrid />
         <Timeline />
         <Contact />
