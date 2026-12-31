@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
@@ -10,7 +11,6 @@ const NAV_LINKS = [
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
-
 
 export function Navbar() {
   const [activeId, setActiveId] = useState("top");
@@ -63,14 +63,14 @@ export function Navbar() {
         }}
       >
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             onClick={() => handleLinkClick("top")}
             className="text-lg font-extrabold tracking-tight"
             style={{ color: "var(--text)" }}
           >
             Irfan<span style={{ color: "var(--accent)" }}>.</span>
-          </a>
+          </Link>
 
           {/* Desktop Links */}
           <ul className="hidden items-center gap-2 md:flex">
@@ -103,6 +103,16 @@ export function Navbar() {
                 </li>
               );
             })}
+            <li>
+              <Link
+                href="/about"
+                onClick={() => setMobileOpen(false)}
+                className="relative rounded-full px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-100"
+                style={{ color: "var(--muted)", opacity: 0.85 }}
+              >
+                About
+              </Link>
+            </li>
           </ul>
 
           {/* Mobile Menu Toggle */}
@@ -165,6 +175,16 @@ export function Navbar() {
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href="/about"
+                  onClick={() => setMobileOpen(false)}
+                  className="block rounded-xl border border-transparent px-4 py-2.5 text-sm font-medium"
+                  style={{ color: "var(--text)" }}
+                >
+                  About
+                </Link>
+              </li>
             </ul>
           </motion.div>
         )}
