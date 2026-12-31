@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohammad Irfan Ansari — Developer Portfolio
 
-## Getting Started
+Personal portfolio website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. Features a 5-theme dynamic engine, scroll-linked animations, 3D tilt project cards, a theme-reactive particle canvas, a dedicated About page, and a live contact form powered by Resend.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **5-Theme Switcher:** Switch between **Obsidian Neon**, **Cyber Crimson**, **Emerald Terminal**, **Minimal Light**, and **Sunset Synthwave** using a floating palette button. Theme preference persists via `localStorage`.
+- **Theme-Reactive Particle Canvas:** Lightweight HTML5 Canvas background that dynamically updates node and link colors to match the active theme.
+- **Scroll-Linked Animations & Parallax:** Smooth Framer Motion parallax hero, top scroll progress bar, active scroll-spy navbar, and a scroll-driven vertical timeline.
+- **3D Tilt Project Cards:** Filterable project showcase (`All`, `Full-Stack`, `Mobile`, `AI / CV`, `IoT`) with mouse-tracking 3D tilt effects.
+- **Infinite Tech Stack Marquee:** Dual-row horizontal scrolling marquee highlighting full-stack, mobile, AI, and IoT tools.
+- **Dedicated About Page (`/about`):** Overview of background, focus areas, education, and current ventures.
+- **Contact Form with Email Delivery:** Server-side Next.js API route (`/api/contact`) integrated with **Resend** to deliver inquiries directly to Gmail with `replyTo` support.
+- **SEO & OpenGraph Ready:** Configured metadata, OpenGraph, and Twitter Card tags via Next.js App Router metadata API.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 + CSS Custom Properties
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Email Service:** Resend
+- **Deployment:** Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📂 Project Structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── about/
+│   │   └── page.tsx         # Dedicated About Me page
+│   ├── api/
+│   │   └── contact/
+│   │       └── route.ts     # Resend contact form POST endpoint
+│   ├── globals.css          # Tailwind v4 + 5 CSS variable themes
+│   ├── layout.tsx           # Root layout, fonts, SEO metadata, ThemeProvider
+│   └── page.tsx             # Main portfolio landing page
+├── components/
+│   ├── Contact.tsx          # Contact form with validation & feedback
+│   ├── Hero.tsx             # Parallax hero with animated role switcher
+│   ├── Navbar.tsx           # Scroll-spy navbar, mobile drawer & progress bar
+│   ├── ParticleCanvas.tsx   # Theme-reactive node-link canvas background
+│   ├── ProjectsGrid.tsx     # Filterable 3D tilt project cards
+│   ├── TechMarquee.tsx      # Dual-row infinite skills marquee
+│   ├── ThemeSwitcher.tsx    # Floating 5-theme selector widget
+│   └── Timeline.tsx         # Scroll-linked experience & leadership timeline
+├── context/
+│   └── ThemeProvider.tsx    # Client theme state & localStorage persistence
+└── data/
+    └── projects.ts          # Typed portfolio project entries
