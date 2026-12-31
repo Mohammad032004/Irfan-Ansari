@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -24,13 +22,16 @@ export async function POST(req: Request) {
       );
     }
 
+    const apiKey = process.env.RESEND_API_KEY;
     const toEmail = process.env.CONTACT_TO_EMAIL;
-    if (!process.env.RESEND_API_KEY || !toEmail) {
+    if (!apiKey || !toEmail) {
       return NextResponse.json(
         { error: "Email service is not configured on the server." },
         { status: 500 }
       );
     }
+
+    const resend = new Resend(apiKey);
 
     const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
