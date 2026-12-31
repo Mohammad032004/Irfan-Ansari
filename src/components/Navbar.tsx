@@ -7,8 +7,10 @@ import { Menu, X } from "lucide-react";
 const NAV_LINKS = [
   { id: "top", label: "Home" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
+
 
 export function Navbar() {
   const [activeId, setActiveId] = useState("top");
