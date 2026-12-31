@@ -1,3 +1,4 @@
+import { Navbar } from "@/components/Navbar";
 import { ParticleCanvas } from "@/components/ParticleCanvas";
 import { Hero } from "@/components/Hero";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
@@ -8,6 +9,7 @@ export default function HomePage() {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
       <ParticleCanvas />
+      <Navbar />
       <div className="relative z-10">
         <Hero />
         <ProjectsGrid />
@@ -21,7 +23,7 @@ export default function HomePage() {
           }}
         >
           <p>
-            © {new Date().getFullYear()} Mohammad Irfan Ansari. Built with Next.js &amp; Framer Motion.
+            © 2026 Mohammad Irfan Ansari. Built with Next.js &amp; Framer Motion.
           </p>
         </footer>
       </div>
